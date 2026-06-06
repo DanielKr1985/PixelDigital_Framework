@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Heebo', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060B18;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #4F46E5;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6366F1;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.3);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-l from-indigo-400 via-purple-400 to-cyan-300 bg-clip-text text-transparent;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-l from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
+           text-white font-bold px-8 py-4 rounded-xl transition-all duration-300
+           shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/40
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply border border-white/20 hover:border-indigo-500/50 text-white font-semibold px-8 py-4
+           rounded-xl transition-all duration-300 hover:bg-indigo-500/10 hover:-translate-y-0.5
+           backdrop-blur-sm;
+  }
+
+  .section-title {
+    @apply text-4xl lg:text-5xl font-black text-white leading-tight;
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20
+           rounded-full px-4 py-1.5 text-sm font-semibold text-indigo-300 mb-4;
+  }
+
+  .card-surface {
+    @apply bg-[#0D1526] border border-white/5 rounded-2xl;
+  }
+
+  .form-input {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-white
+           placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1
+           focus:ring-indigo-500/50 transition-all duration-200 text-sm;
+  }
+
+  .form-input-error {
+    @apply border-rose-500/60 focus:border-rose-500 focus:ring-rose-500/30;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: animateIn 0.6s ease-out both;
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(circle, rgba(99,102,241,0.15) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .glow-indigo {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+  }
+}
+
+@keyframes animateIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
